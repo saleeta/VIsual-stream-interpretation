@@ -1,0 +1,39 @@
+# Conda environment configuration for the RSA-VLM analysis pipeline.
+# To create this environment, run:
+# conda env create -f environment.yml
+#
+# To activate the environment, run:
+# conda activate rsa-vlm-env
+
+name: rsa-vlm-env
+
+channels:
+  - rapidsai
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  # Core Python version
+  - python=3.10
+
+  # GPU Acceleration Libraries (RAPIDS)
+  - cudatoolkit=11.8
+  - cuml
+  - cupy
+
+  # Standard Data Science & Neuroimaging Libraries
+  - pandas
+  - numpy
+  - scipy
+  - scikit-learn
+  - nibabel
+  - matplotlib
+  - tqdm
+  - configparser
+
+  # Pip for packages not on Conda
+  - pip
+  - pip:
+      - nsd-access
+      - mdscuda
